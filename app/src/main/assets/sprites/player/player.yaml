@@ -1,0 +1,80 @@
+parts:
+  shoe_right:
+    offsetX: -1
+    offsetY: 9
+    location: "sprites/player/shoes"
+    animations:
+      IDLE:
+        tpf: 60
+        delay: 10
+        sprites:
+          - file: shoe_down.png
+          - file: shoe_up.png
+            tpf: 5
+      WALK:
+        tpf: 3
+        delay: 9
+        sprites:
+          - file: shoe_down.png
+          - file: shoe_up.png
+          - file: shoe_forward_up.png
+          - file: shoe_forward_down.png
+          - file: shoe_down.png
+            tpf: 6
+
+  body:
+    offsetX: 0
+    offsetY: 0
+    location: "sprites/player/body"
+    animations:
+      IDLE:
+        tpf: 30
+        sprites:
+          - file: body_up.png
+          - file: body_down.png
+            offsetY: 1
+            tpf: 10
+      WALK:
+        tpf: 4
+        sprites:
+          - file: body_down.png
+            offsetY: 1
+          - file: body_up.png
+            tpf: 9
+          - file: body_down.png
+            offsetY: 1
+            tpf: 5
+
+  eyes:
+    parent: body
+    offsetX: 4
+    offsetY: 6
+    location: "sprites/player/eyes"
+    animations:
+      IDLE:
+        tpf: 80
+        sprites:
+          - file: middle_down.png
+          - file: blink.png
+            tpf: 5
+
+  shoe_left:
+    offsetX: 1
+    offsetY: 9
+    location: "sprites/player/shoes"
+    animations:
+      IDLE:
+        tpf: 60
+        sprites:
+          - file: shoe_down.png
+          - file: shoe_up.png
+            tpf: 5
+      WALK:
+        tpf: 3
+        sprites:
+          - file: shoe_down.png
+          - file: shoe_up.png
+          - file: shoe_forward_up.png
+          - file: shoe_forward_down.png
+          - file: shoe_down.png
+            tpf: 6

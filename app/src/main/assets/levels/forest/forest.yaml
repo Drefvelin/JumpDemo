@@ -1,0 +1,8 @@
+name: Forest
+
+background:
+  image: "levels/forest/background.png"
+
+world:
+  floorY: 78
+  gravity: 0.5
