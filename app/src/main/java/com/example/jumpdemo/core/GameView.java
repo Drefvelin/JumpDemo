@@ -1,14 +1,17 @@
 package com.example.jumpdemo.core;
 
 import android.content.Context;
+import android.content.res.AssetFileDescriptor;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Rect;
+import android.media.MediaPlayer;
 import android.util.AttributeSet;
 import android.view.SurfaceHolder;
 import android.view.SurfaceView;
 
+import com.example.jumpdemo.R;
 import com.example.jumpdemo.core.animation.AnimationState;
 import com.example.jumpdemo.core.controller.PlayerController;
 import com.example.jumpdemo.core.level.Level;
@@ -23,7 +26,7 @@ public class GameView extends SurfaceView implements Runnable {
 
     private Thread gameThread;
     private boolean running = false;
-
+    private MediaPlayer bgMusic;
     private Level level;
     private PlayerController controller;
 
@@ -79,6 +82,30 @@ public class GameView extends SurfaceView implements Runnable {
 
             controller = new PlayerController(0.5f);
 
+            bgMusic = new MediaPlayer();
+
+            try {
+                AssetFileDescriptor afd =
+                        context.getResources().openRawResourceFd(R.raw.music);
+
+                bgMusic.setDataSource(
+                        afd.getFileDescriptor(),
+                        afd.getStartOffset(),
+                        afd.getLength()
+                );
+
+                afd.close();
+
+                bgMusic.setLooping(true);
+                bgMusic.setVolume(0.6f, 0.6f);
+
+                bgMusic.setOnPreparedListener(mp -> mp.start());
+                bgMusic.prepareAsync();
+
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
@@ -98,13 +125,30 @@ public class GameView extends SurfaceView implements Runnable {
         running = true;
         gameThread = new Thread(this);
         gameThread.start();
+
+        if (bgMusic != null && !bgMusic.isPlaying()) {
+            bgMusic.start();
+        }
     }
 
     public void stop() {
         running = false;
+
         try {
             gameThread.join();
         } catch (InterruptedException ignored) {}
+
+        if (bgMusic != null && bgMusic.isPlaying()) {
+            bgMusic.pause();
+        }
+    }
+
+    public void release() {
+        if (bgMusic != null) {
+            bgMusic.stop();
+            bgMusic.release();
+            bgMusic = null;
+        }
     }
 
     @Override

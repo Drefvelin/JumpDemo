@@ -63,4 +63,10 @@ public class MainActivity extends AppCompatActivity {
         super.onPause();
         gameView.stop();
     }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        gameView.release();
+    }
 }
